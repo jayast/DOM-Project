@@ -1,0 +1,272 @@
+<!DOCTYPE html >
+    <html lang="en">
+
+        <head>
+            <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+                    <!-- Google Font -->
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+                                <!-- Icons -->
+                                <link rel="stylesheet"
+                                    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+                                    <link rel="stylesheet" href="style.css">
+
+                                        <title>FocusFlow Dashboard</title>
+                                    </head>
+
+                                    <body>
+
+                                        <!-- Background -->
+                                        <div class="background"></div>
+
+                                        <!-- Header -->
+                                        <header>
+
+                                            <div class="logo">
+
+                                                <i class="fa-solid fa-layer-group"></i>
+
+                                                <div>
+                                                    <h1>FocusFlow</h1>
+                                                    <p>Advanced Productivity Dashboard</p>
+                                                </div>
+
+                                            </div>
+
+                                            <button id="themeBtn">
+                                                <i class="fa-solid fa-moon"></i>
+                                            </button>
+
+                                        </header>
+
+
+
+                                        <!-- Main Container -->
+
+                                        <div class="container">
+
+                                            <!-- Left Panel -->
+
+                                            <aside class="left-panel">
+
+                                                <div class="card">
+
+                                                    <h2>Create Task</h2>
+
+                                                    <form id="taskForm">
+
+                                                        <input
+                                                            type="text"
+                                                            id="title"
+                                                            placeholder="Task Title"
+                                                            required>
+
+                                                            <textarea
+                                                                id="description"
+                                                                rows="5"
+                                                                placeholder="Task Description"></textarea>
+
+                                                            <select id="priority">
+
+                                                                <option value="High">
+                                                                    High Priority
+                                                                </option>
+
+                                                                <option value="Medium">
+                                                                    Medium Priority
+                                                                </option>
+
+                                                                <option value="Low">
+                                                                    Low Priority
+                                                                </option>
+
+                                                            </select>
+
+                                                            <select id="category">
+
+                                                                <option>Personal</option>
+                                                                <option>College</option>
+                                                                <option>Work</option>
+                                                                <option>Project</option>
+                                                                <option>Learning</option>
+
+                                                            </select>
+
+                                                            <input
+                                                                type="date"
+                                                                id="dueDate">
+
+                                                                <button type="submit">
+                                                                    <i class="fa-solid fa-plus"></i>
+                                                                    Add Task
+                                                                </button>
+
+                                                            </form>
+
+                                                        </div>
+
+
+
+                                                        <!-- Quote -->
+
+                                                        <div class="card quote-card">
+
+                                                            <h2>Today's Quote</h2>
+
+                                                            <p id="quote">
+
+                                                                Success is built one task at a time.
+
+                                                            </p>
+
+                                                        </div>
+
+                                                    </aside>
+
+
+
+                                                    <!-- Right Panel -->
+
+                                                    <section class="right-panel">
+
+                                                        <!-- Search -->
+
+                                                        <div class="toolbar">
+
+                                                            <input
+                                                                type="text"
+                                                                id="searchTask"
+                                                                placeholder="Search Tasks...">
+
+                                                                <select id="filterPriority">
+
+                                                                    <option value="All">
+                                                                        All Priority
+                                                                    </option>
+
+                                                                    <option value="High">
+                                                                        High
+                                                                    </option>
+
+                                                                    <option value="Medium">
+                                                                        Medium
+                                                                    </option>
+
+                                                                    <option value="Low">
+                                                                        Low
+                                                                    </option>
+
+                                                                </select>
+
+                                                        </div>
+
+
+
+                                                        <!-- Stats -->
+
+                                                        <div class="stats">
+
+                                                            <div class="stat-card">
+
+                                                                <h2 id="totalTask">
+                                                                    0
+                                                                </h2>
+
+                                                                <span>Total Tasks</span>
+
+                                                            </div>
+
+                                                            <div class="stat-card">
+
+                                                                <h2 id="completedTask">
+                                                                    0
+                                                                </h2>
+
+                                                                <span>Completed</span>
+
+                                                            </div>
+
+                                                            <div class="stat-card">
+
+                                                                <h2 id="pendingTask">
+                                                                    0
+                                                                </h2>
+
+                                                                <span>Pending</span>
+
+                                                            </div>
+
+                                                            <div class="stat-card">
+
+                                                                <h2 id="highTask">
+                                                                    0
+                                                                </h2>
+
+                                                                <span>High Priority</span>
+
+                                                            </div>
+
+                                                        </div>
+
+
+
+                                                        <!-- Progress -->
+
+                                                        <div class="progress-card">
+
+                                                            <div class="progress-text">
+
+                                                                <h3>
+                                                                    Progress
+                                                                </h3>
+
+                                                                <span id="progressPercent">
+                                                                    0%
+                                                                </span>
+
+                                                            </div>
+
+                                                            <div class="progress">
+
+                                                                <div id="progressBar"></div>
+
+                                                            </div>
+
+                                                        </div>
+
+
+
+                                                        <!-- Task Container -->
+
+                                                        <div
+                                                            id="taskContainer"
+                                                            class="task-container">
+
+                                                        </div>
+
+                                                    </section>
+
+                                                </div>
+
+
+
+                                                <!-- Notification -->
+
+                                                <div id="toast">
+
+                                                    Task Added Successfully
+
+                                                </div>
+
+
+
+                                                <script src="script.js"></script>
+
+                                            </body>
+
+                                        </html>
